@@ -17,6 +17,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: the harness accepts 1 to 199 characters only.
+    if not 1 <= len(ENTRY) <= 199:
+        raise ValueError(f"entry is {len(ENTRY)} characters, gate is 1-199")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
